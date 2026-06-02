@@ -1,0 +1,21 @@
+{
+  "overview": "Word Search Explorer is a word search puzzle game with themed journeys, coin rewards, and both guest and authenticated play modes.",
+  "features": [
+    "Play as guest without signing in",
+    "Guest progress saved locally and persists across sessions",
+    "Sign in with Internet Identity to upgrade and keep all guest progress",
+    "Automatic merge of guest coins, hints, and puzzle completions on sign-in",
+    "Journey through themed puzzle packs with collectible postcards",
+    "Daily puzzle challenges",
+    "Hint system with earnable coins"
+  ],
+  "category": "game",
+  "tags": [
+    "word-search",
+    "puzzle",
+    "game",
+    "guest-mode",
+    "internet-identity"
+  ],
+  "last_updated": "2026-06-02T06:31:05.574Z"
+}

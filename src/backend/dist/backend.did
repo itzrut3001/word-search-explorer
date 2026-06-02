@@ -1,0 +1,55 @@
+type UserProgress = 
+ record {
+   coins: nat;
+   currentPuzzle: opt CurrentPuzzle;
+   hints: nat;
+   lastDailyCompletion: int;
+   lastHintRegenTime: int;
+   themeProgress: vec record {
+                        ThemeId;
+                        nat;
+                      };
+ };
+type UserProfile = record {name: text;};
+type ThemeId = text;
+type Result = 
+ variant {
+   err: text;
+   ok;
+ };
+type DailyPuzzleInfo = 
+ record {
+   alreadyCompleted: bool;
+   level: nat;
+   seed: nat;
+   themeId: ThemeId;
+ };
+type CurrentPuzzle = 
+ record {
+   foundWords: vec text;
+   grid: vec vec text;
+   hintsUsed: nat;
+   puzzleIndex: nat;
+   themeId: ThemeId;
+   words: vec text;
+ };
+service : {
+  buyHint: () -> ();
+  checkAuth: () -> (bool) query;
+  clearCurrentPuzzle: () -> ();
+  completeDailyPuzzle: (hintsUsed: nat) -> (nat);
+  completePuzzle: (hintsUsed: nat, timedCompletion: bool) -> (bool);
+  getDailyPuzzle: () -> (DailyPuzzleInfo) query;
+  getProfile: () -> (opt UserProfile) query;
+  getProgress: () -> (UserProgress) query;
+  mergeGuestProgress: (guestCoins: nat, guestHints: nat, guestThemeProgress:
+   vec record {
+         ThemeId;
+         nat;
+       }, guestCompletedCount: nat) -> (Result);
+  saveFoundWord: (word: text) -> ();
+  setProfile: (name: text) -> ();
+  startPuzzle: (themeId: ThemeId, puzzleIndex: nat, grid: vec vec text,
+   words: vec text) -> ();
+  useHint: () -> ();
+}
